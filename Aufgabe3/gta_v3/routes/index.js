@@ -31,6 +31,16 @@ const GeoTag = require('../models/geotag');
 // eslint-disable-next-line no-unused-vars
 const GeoTagStore = require('../models/geotag-store');
 
+const store = new GeoTagStore();
+const GeoTagExamples = require('../models/geotag-examples');
+
+GeoTagExamples.tagList.forEach(([name, latitude, longitude, hashtag]) => {
+  store.addGeoTag(latitude, longitude, name, hashtag);
+});
+
+
+const RADIUS_KM = 50;
+
 /**
  * Route '/' for HTTP 'GET' requests.
  * (http://expressjs.com/de/4x/api.html#app.get.method)
@@ -42,7 +52,11 @@ const GeoTagStore = require('../models/geotag-store');
 
 // TODO: extend the following route example if necessary
 router.get('/', (req, res) => {
-  res.render('index', { taglist: [] })
+  res.render('index', {
+    taglist: [],
+    latitude: req.body.latitude || '',
+    longitude: req.body.longitude || ''
+  });
 });
 
 /**
@@ -61,6 +75,20 @@ router.get('/', (req, res) => {
  */
 
 // TODO: ... your code here ...
+router.post('/tagging', (req, res) => {
+  const latitude = parseFloat(req.body.latitude);
+  const longitude = parseFloat(req.body.longitude);
+  const name = req.body.name;
+  const hashtag = req.body.hashtag;
+ 
+  store.addGeoTag(latitude, longitude, name, hashtag);
+ 
+  res.render('index', {
+    taglist: store.getNearbyGeoTags(latitude, longitude, RADIUS_KM),
+    latitude: latitude,
+    longitude: longitude
+  });
+});
 
 /**
  * Route '/discovery' for HTTP 'POST' requests.
@@ -79,5 +107,23 @@ router.get('/', (req, res) => {
  */
 
 // TODO: ... your code here ...
+router.post('/discovery', (req, res) => {
+  const latitude = parseFloat(req.body.latitude);
+  const longitude = parseFloat(req.body.longitude);
+  const search = (req.body.search || '').trim();
+ 
+  let taglist;
+  if (search !== '') {
+    taglist = store.searchNearbyGeoTags(search, latitude, longitude, RADIUS_KM);
+  } else {
+    taglist = store.getNearbyGeoTags(latitude, longitude, RADIUS_KM);
+  }
+ 
+  res.render('index', {
+    taglist: taglist,
+    latitude: latitude,
+    longitude: longitude
+  });
+});
 
 module.exports = router;
