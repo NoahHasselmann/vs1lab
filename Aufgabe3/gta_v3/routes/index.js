@@ -34,7 +34,7 @@ const GeoTagStore = require('../models/geotag-store');
 const GeoTagExamples = require('../models/geotag-examples');
 
 const store = new GeoTagStore();
-const RADIUS = 1;
+const RADIUS = 50;
 
 GeoTagExamples.tagList.forEach(entry => {
     const gt = new GeoTag(entry[0], entry[1], entry[2], entry[3]);
