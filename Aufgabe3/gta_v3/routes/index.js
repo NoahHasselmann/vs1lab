@@ -41,7 +41,13 @@ const GeoTagStore = require('../models/geotag-store');
  */
 
 // TODO: extend the following route example if necessary
+
 const store = new GeoTagStore();
+
+const GeoTagsExamples = require('../models/geotag-examples');
+GeoTagsExamples.tagList.forEach(([name, latitude, longitude, hashtag]) => {
+  store.addGeoTag(name, latitude, longitude, hashtag); 
+})
 
 const radius = 1000;
 

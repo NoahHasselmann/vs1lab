@@ -33,50 +33,56 @@ class InMemoryGeoTagStore {
         }
     }
 
-
-    // TODO!!!!
-
     /*Provide a method 'getNearbyGeoTags' that returns all geotags in the proximity of a location.
     * - The location is given as a parameter.
     * - The proximity is computed by means of a radius around the location. */
 
-    getNearbyGeoTags(longitude, latitude, radius) {
-     GeoTag nearbyTagsArray = new Array();
+    static getNearbyGeoTags(longitude, latitude, radius = 1000) {
+        let latInMeters = parseFloat(latitude);
+        latInMeters = latInMeters * 111320;
+        let longInMeters = parseFloat(longitude);
+        longInMeters = longInMeters * 111320 * Math.cos((parseFloat(latitude) * Math.PI) / 180);
+
+        var nearbyTagsArray = [];
         for (let i = 0; i < geotagsArray.length; i++) {
-            if ((this.geotagsArray[i].location - 1) || (this.geotagsArray[i].location + 1) == location) {
-                nearbyTagsArray.push(this.geotagsArray[i]);
+            let latitudeArrayInMeter = parseFloat(geotagsArray[i].latitude);
+            latitudeArrayInMeter = latitudeArrayInMeter * 111320;
+            let longitudeArrayInMeters = parseFloat(geotagsArray[i].longitude);
+            longitudeArrayInMeters = longitudeArrayInMeters * 111320 * Math.cos((parseFloat(geotagsArray[i].latitude) * Math.PI) / 180);
+            if ((longitudeArrayInMeters - radius) < longInMeters && longInMeters < (longitudeArrayInMeters + radius) && (latitudeArrayInMeter - radius) < latInMeters && latInMeters < (latitudeArrayInMeter + radius)) {
+                nearbyTagsArray.push(geotagsArray[i]);
             }
-            return nearbyTagsArray;
+
+        }
+        return nearbyTagsArray;
+    }
+
+
+
+    /* Provide a method 'searchNearbyGeoTags' that returns all geotags in the proximity of a location that match a keyword.
+    * - The proximity constrained is the same as for 'getNearbyGeoTags'.
+    * - Keyword matching should include partial matches from name or hashtag fields. 
+    */
+
+
+    static searchNearbyGeoTags(keyword, longitude, latitude, radius = 1000) {
+
+        var nearbyTagsArray = this.getNearbyGeoTags(longitude, latitude, radius);
+        var searchNearbyTagsArray = [];
+
+        const keywordChecked= (keyword || "").trim().toLowerCase(); 
+        if(keywordChecked === ""){
+            return nearbyTagsArray; 
         }
 
-
-    }
-
-
-
- /* Provide a method 'searchNearbyGeoTags' that returns all geotags in the proximity of a location that match a keyword.
- * - The proximity constrained is the same as for 'getNearbyGeoTags'.
- * - Keyword matching should include partial matches from name or hashtag fields. 
- */
-
- GeoTag searchNearbyGeoTags(name, hashtag, location) {
-
-    GeoTag searchNearbyTagsArray = new Array();
-
-        searchNearbyTagsArray = getNearbyGeoTags(location);
-
-        for (let i = 0; i < searchNearbyTagsArray.length; i++) {
-            if (searchNearbyTagsArray[i].name == )
-
-   }
-
-
+        for (let i = 0; i < nearbyTagsArray.length; i++) {
+            if ((nearbyTagsArray[i].name || "").trim().toLowerCase().includes(keywordChecked) || (nearbyTagsArray[i].hashtag || "").trim().toLowerCase.includes(keywordChecked)) {
+                searchNearbyTagsArray.push(nearbyTagsArray[i]);
+            }
+        }
 
         return searchNearbyTagsArray;
-
     }
-
-
 }
 
 module.exports = InMemoryGeoTagStore

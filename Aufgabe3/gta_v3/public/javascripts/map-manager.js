@@ -47,24 +47,20 @@ class MapManager {
     * @param {{latitude, longitude, name}[]} tags The map tags, defaults to just the current location
     */
 
-   
-updateMarkers(latitude, longitude, tags = []) {
-    // delete all markers
-    this.#markers.clearLayers();
-    L.marker([latitude, longitude], { icon: this.#defaultIcon })
-        .bindPopup("Your Location")
-        .addTo(this.#markers);
-    for (const tag of tags) {
-        L.marker([tag.latitude, tag.longitude], { icon: this.#defaultIcon })
-            .bindPopup(tag.name)
+
+    updateMarkers(latitude, longitude, tags = []) {
+        // delete all markers
+        this.#markers.clearLayers();
+        L.marker([latitude, longitude], { icon: this.#defaultIcon })
+            .bindPopup("Your Location")
             .addTo(this.#markers);
+        for (const tag of tags) {
+            L.marker([tag.latitude, tag.longitude], { icon: this.#defaultIcon })
+                .bindPopup(tag.name)
+                .addTo(this.#markers);
+        }
+
+
     }
-
-    const data;
-
-    fetch("/map"){
-        taglist: JSON.stringify(taglist)
-    }
-
 
 }
