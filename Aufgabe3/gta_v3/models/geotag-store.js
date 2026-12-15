@@ -25,7 +25,38 @@
  */
 class InMemoryGeoTagStore{
 
-    // TODO: ... your code here ...
+    #geotags = [];
+
+    #distance(lat1, lon1, lat2, lon2) {
+        const R = 6371; // Erdradius in km
+        const toRad = deg => deg * Math.PI / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a = Math.sin(dLat / 2) ** 2
+                + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        return 2 * R * Math.asin(Math.sqrt(a));
+    }
+
+    addGeoTag(geotag) {
+        this.#geotags.push(geotag);
+    }
+
+    removeGeoTag(name) {
+        this.#geotags = this.#geotags.filter(tag => tag.name !== name);
+    }
+
+    getNearbyGeoTags(location, radius) {
+        const nearbyTags = this.#geotags.filter(tag => this.#distance(tag.latitude, tag.longitude, location.latitude, location.longitude) <= radius);
+
+        return nearbyTags;
+    }
+
+    searchNearbyGeoTags(location, radius, keyword) {
+        const filterRadius = this.getNearbyGeoTags(location, radius);
+        const filterKeyword = filterRadius.filter(tag => tag.name.toLowerCase().includes(keyword.toLowerCase()) || tag.hashtag.toLowerCase().includes(keyword.toLowerCase()));
+
+        return filterKeyword;
+    }
 
 }
 
