@@ -5,11 +5,10 @@
  * Complete all TODOs in the code documentation.
  */
 
+const GeoTag = require('./geotag');
+
 /**
  * A class representing example geoTags at HKA
- * 
- * TODO: populate your InMemoryGeoTagStore with these tags
- * 
  */
 class GeoTagExamples {
     /**
@@ -29,6 +28,16 @@ class GeoTagExamples {
             ['Building B', 49.016843, 8.391372, '#campus'],
             ['Building K', 49.013190, 8.392090, '#campus'],
         ];
+    }
+
+    /**
+     * Populate an InMemoryGeoTagStore with the example geotags.
+     * @param {object} store An InMemoryGeoTagStore instance
+     */
+    static populateStore(store) {
+        for (const [name, latitude, longitude, hashtag] of GeoTagExamples.tagList) {
+            store.addGeoTag(new GeoTag(name, latitude, longitude, hashtag));
+        }
     }
 }
 
