@@ -16,17 +16,49 @@
         <img src="./images/location.png" class="header__image col-1" alt="an image of a map and location">
         <h1 class="header__title col-9">GeoTagApp</h1>
         <nav class="header__navigation col-2">
+    <header class="header ">
+        <img src="./images/location.png" class="header__image" alt="an image of a map and location">
+        <h1 class="header__title">GeoTagApp</h1>
+        <nav class="header__navigation">
             <a href="#">About</a> | <a href="#">Help</a> | <a href="/">Home</a>
         </nav>
+
     </header>
 
     <main class="main row">
         <section class="main__tagging tagging col-3">
             <h2>Tagging</h2>
+    <main class="main">
+        <div class="row">
+            <section class="main__tagging tagging col-3">
 
-            <!-- ############### VS1Lab 1a Form 1 Start -->
-            <form id="tag-form" action="/tagging" method="post">
+                <h2>Tagging</h2>
 
+                <!-- ############### VS1Lab 1a Form 1 Start -->
+                <form id="tag-form" action="/tagging" method="post">
+
+                    <fieldset>
+                        <legend>Add a new GeoTag</legend>
+
+                        <label for="latitude">Latitude: </label>
+                        <input type="text" id="latitude" value="49.01379" readonly>
+
+                        <label for="longitude">Longitude: </label>
+                        <input type="text" id="longitude" value="4801379" readonly>
+
+                        <label for="name">Name: </label>
+                        <input type="text" id="name" placeholder="e.g. Central Berlin" maxlength="10" required>
+
+                        <label for="hashtag">Hashtag: </label>
+                        <input type="text" id="hashtag" placeholder="e.g. #ber" maxlength="11"
+                            pattern="#[A-Za-zÄÖÜäöüß] {1,10}">
+
+                        <label for="addTagSubmit"></label>
+                        <input type="submit" id="addTagSubmit" value="Add Tag">
+
+                    </fieldset>
+
+                    <!-- ... your code here ... -->
                 <fieldset>
                     <legend>Add a new GeoTag</legend>
 
@@ -46,17 +78,38 @@
 
                 </fieldset>
 
-            </form>
-            <!-- ############### VS1Lab 1a Form 1 End -->
+                </form>
+                <!-- ############### VS1Lab 1a Form 1 End -->
 
-        </section>
+
+            </section>
 
         <section class="main__discovery discovery col-9">
             <h2 class="discovery__title">Discovery</h2>
+            <section class="main__discovery discovery col-9">
 
-            <!-- ############### VS1Lab 1a Form 2 Start -->
-            <form class="discovery__search" id="discoveryFilterForm" action="/discovery" method="post">
+                <h2 class="discovery__title">Discovery</h2>
 
+                <!-- ############### VS1Lab 1a Form 2 Start -->
+                <form class="discovery__search" id="discoveryFilterForm" action="/discovery" method="post">
+                    <fieldset>
+                        <legend>Search</legend>
+                        <label for="searchterm">Search term or keywords: </label>
+                        <input type="text" id="searchterm" placeholder="e.g. Berlin">
+
+                        <label for="latitude"></label>
+                        <input type="hidden" id="latitude" value="49.01379" readonly>
+
+                        <label for="longitude"></label>
+                        <input type="hidden" id="longitude" value="4801379" readonly>
+
+                        <label for="searchSubmit"></label>
+                        <input type="submit" id="searchSubmit" value="Search" readonly>
+
+                    </fieldset>
+
+
+                    <!-- ... your code here ... -->
                 <fieldset>
                     <legend>Search</legend>
                     <div class="col-4">
@@ -72,8 +125,8 @@
 
                 </fieldset>
 
-            </form>
-            <!-- ############### VS1Lab 1a Form 2 End -->
+                </form>
+                <!-- ############### VS1Lab 1a Form 2 End -->
 
             <div class="discovery__wrapper row">
                 <div class="discovery__taglist col-4">
@@ -82,7 +135,22 @@
                         <li>IWI (49.01379, 8.390071) #edu</li>
                     </ul>
                 </div>
+                <div class="discovery__wrapper row">
+                    <div class="discovery__taglist col-4">
+                        <ul class="discovery__results " id="discoveryResults">
+                            <li>Castle (49.01379, 8.404435) #sight</li>
+                            <li>IWI (49.01379, 8.390071) #edu</li>
+                        </ul>
+                    </div>
 
+                    <div id="map" class="discovery__map col-8">
+                        <img src="./images/mapview.jpg" alt="a map with locations" id="mapView" />
+                        <span>Result map</span>
+                    </div>
+                </div>
+
+            </section>
+        </div>
                 <div id="map" class="discovery__map col-8">
                     <img class="row" src="./images/mapview.jpg" alt="a map with locations" id="mapView" />
                     <span>Result map</span>
