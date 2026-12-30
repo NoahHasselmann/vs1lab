@@ -145,8 +145,13 @@ router.post('/discovery', (req, res) => {
  * The new resource is rendered as JSON in the response.
  */
 
-// TODO: ... your code here ...
+router.post('/api/geotags', (req, res) => {
+  const tag = new GeoTag(req.body.name, req.body.latitude, req.body.longitude, req.body.hashtag);
+  store.addGeoTag(tag);
 
+  res.location(`/api/geotags/${tag.id}`);
+  res.status(201).json(tag);
+});
 
 /**
  * Route '/api/geotags/:id' for HTTP 'GET' requests.
@@ -158,8 +163,13 @@ router.post('/discovery', (req, res) => {
  * The requested tag is rendered as JSON in the response.
  */
 
-// TODO: ... your code here ...
-
+router.get('/api/geotags/:id', (req, res) => {
+  const tag = store.getGeoTag(req.params.id);
+  if (!tag) {
+    return res.sendStatus(404);
+  }
+  res.json(tag);
+});
 
 /**
  * Route '/api/geotags/:id' for HTTP 'PUT' requests.

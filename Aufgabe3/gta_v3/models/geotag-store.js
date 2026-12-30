@@ -37,39 +37,7 @@ class InMemoryGeoTagStore{
         return 2 * R * Math.asin(Math.sqrt(a));
     }
 
-    #nextId = 0
-
-    #getNextId() {
-        const nextId = this.#nextId
-        this.#nextId++
-        return nextId
-    }
-
-    getGeoTag(id) {
-        id = Number(id)
-        return this.#geotags.find(tag => id === tag.id);
-    }
-
-    changeGeoTag(id, geotag) {
-        id = Number(id)
-        const position = this.#geotags.findIndex(tag => id === tag.id)
-        if(position === -1) {
-            return undefined
-        }
-        geotag.id = id
-        this.#geotags[position] = geotag
-        return geotag
-    }
-
-    deleteGeoTag(id) {
-        id = Number(id)
-        const old = this.#geotags.find(tag => tag.id === id);
-        this.#geotags = this.#geotags.filter(tag => tag.id !== id);
-        return old
-    }
-
     addGeoTag(geotag) {
-        geotag.id = this.#getNextId();
         this.#geotags.push(geotag);
     }
 
