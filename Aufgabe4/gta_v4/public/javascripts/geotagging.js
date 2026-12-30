@@ -58,4 +58,27 @@ function updateLocation() {
 // Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
     updateLocation();
+
+
+
+    document.getElementById("tag-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const tag = {
+            name: document.getElementById("name").value,
+            latitude: document.getElementById("latitude").value,
+            longitude: document.getElementById("longitude").value,
+            hashtag: document.getElementById("hashtag").value
+        };
+
+        const response = await fetch("/api/geotags", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(tag)
+        });
+
+        const created = await response.json();
+
+        console.log(created);
+    })
 });
