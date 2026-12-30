@@ -13,8 +13,9 @@ console.log("The geoTagging script is going to start...");
 // If there are problems with it, comment out the line.
 GEOLOCATION_API = navigator.geolocation;
 
+let mapManager = new MapManager();
+
 function updateMap(latitude, longitude) {
-    var mapManager = new MapManager();
 
     mapManager.initMap(latitude, longitude);
 
@@ -55,6 +56,21 @@ function updateLocation() {
     
 }
 
+
+function updateDisplay(tags) {
+    const list = document.getElementById("discoveryResults");
+    list.innerHTML = "";
+    tags.forEach(tag => {
+        const li = document.createElement("li");
+        li.textContent = tag.name + " (" + tag.latitude + ", " + tag.longitude + ") " + tag.hashtag;
+        list.appendChild(li);
+    });
+
+    const latitude = document.getElementById("latitude").value;
+    const longitude = document.getElementById("longitude").value;
+    mapManager.updateMarkers(latitude, longitude, tags);
+}
+
 // Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
     updateLocation();
@@ -79,7 +95,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const created = await response.json();
 
-        console.log(created);
+
+        const params = new URLSearchParams({
+            latitude: document.getElementById("latitude").value,
+            longitude: document.getElementById("longitude").value
+        });
+
+        var nearby = await fetch(`/api/geotags?${params}`);
+        nearby = await nearby.json()
+
+        updateDisplay(nearby);
     })
 
 
@@ -97,6 +122,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const searched = await response.json();
 
-        console.log(searched);
+        updateDisplay(searched);
     })
 });
