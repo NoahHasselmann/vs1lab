@@ -131,7 +131,31 @@ router.post('/discovery', (req, res) => {
  * If 'latitude' and 'longitude' are available, it will be further filtered based on radius.
  */
 
-// TODO: ... your code here ...
+router.get('/api/geotags', (req, res) => {
+  const location = {
+    latitude: parseFloat(req.query.latitude),
+    longitude: parseFloat(req.query.longitude)
+  };
+
+  const search = req.query.searchterm;
+
+  let results;
+  if (!Number.isNaN(location.latitude) && !Number.isNaN(location.longitude)) {
+    if (search) {
+      results = store.searchNearbyGeoTags(location, RADIUS, search);
+    } else {
+      results = store.getNearbyGeoTags(location, RADIUS);
+    }
+  } else {
+    if (search) {
+      results = store.searchGeoTags(search);
+    } else {
+      results = store.getAllGeoTags();
+    }
+  }
+  
+  res.json(results);
+});
 
 
 /**

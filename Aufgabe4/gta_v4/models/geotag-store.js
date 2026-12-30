@@ -77,6 +77,11 @@ class InMemoryGeoTagStore{
         this.#geotags = this.#geotags.filter(tag => tag.name !== name);
     }
 
+    getAllGeoTags(){
+        const allTags = [...this.#geotags];
+        return allTags;
+    }
+
     getNearbyGeoTags(location, radius) {
         const nearbyTags = this.#geotags.filter(tag => this.#distance(tag.latitude, tag.longitude, location.latitude, location.longitude) <= radius);
 
@@ -90,6 +95,11 @@ class InMemoryGeoTagStore{
         return filterKeyword;
     }
 
+    searchGeoTags(keyword) {
+        const filterKeyword = this.#geotags.filter(tag => tag.name.toLowerCase().includes(keyword.toLowerCase()) || tag.hashtag.toLowerCase().includes(keyword.toLowerCase()));
+
+        return filterKeyword;
+    }
 }
 
 module.exports = InMemoryGeoTagStore;
