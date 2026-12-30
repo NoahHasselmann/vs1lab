@@ -81,4 +81,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
         console.log(created);
     })
+
+
+
+    document.getElementById("discoveryFilterForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const params = new URLSearchParams({
+            searchterm: document.getElementById("search").value,
+            latitude: document.getElementById("latitude-hidden").value,
+            longitude: document.getElementById("longitude-hidden").value
+        });
+
+        const response = await fetch(`/api/geotags?${params}`);
+
+        const searched = await response.json();
+
+        console.log(searched);
+    })
 });
