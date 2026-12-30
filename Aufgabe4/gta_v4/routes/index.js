@@ -185,7 +185,16 @@ router.get('/api/geotags/:id', (req, res) => {
  * The updated resource is rendered as JSON in the response. 
  */
 
-// TODO: ... your code here ...
+router.put('/api/geotags/:id', (req, res) => {
+  const tag = store.getGeoTag(req.params.id);
+  if (!tag) {
+    return res.sendStatus(404);
+  }
+  const changed = new GeoTag(req.body.name, req.body.latitude, req.body.longitude, req.body.hashtag);
+  store.changeGeoTag(req.params.id, changed);
+  
+  res.json(changed);
+});
 
 
 /**
@@ -199,6 +208,13 @@ router.get('/api/geotags/:id', (req, res) => {
  * The deleted resource is rendered as JSON in the response.
  */
 
-// TODO: ... your code here ...
+router.delete('/api/geotags/:id', (req, res) => {
+  const tag = store.getGeoTag(req.params.id);
+  if (!tag) {
+    return res.sendStatus(404);
+  }
+  store.deleteGeoTag(req.params.id);
+  res.json(tag);
+});
 
 module.exports = router;
