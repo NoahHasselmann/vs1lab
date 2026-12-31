@@ -15,6 +15,10 @@ GEOLOCATION_API = navigator.geolocation;
 
 let mapManager = new MapManager();
 
+let currentParams = new URLSearchParams();
+let currentPage = 1;
+let totalPages = 1;
+
 function updateMap(latitude, longitude) {
 
     mapManager.initMap(latitude, longitude);
@@ -48,9 +52,11 @@ function updateLocation() {
             document.getElementById("longitude-hidden").value = longitude;
 
             updateMap(latitude, longitude);
+            showNearby();
         });
     } else {
         updateMap(latitude, longitude);
+        showNearby();
     }
 
     
@@ -71,6 +77,32 @@ function updateDisplay(tags) {
     mapManager.updateMarkers(latitude, longitude, tags);
 }
 
+async function loadPage(page) {
+    currentPage = page;
+    currentParams.set("page", currentPage);
+
+    var data = await fetch(`/api/geotags?${currentParams}`);
+    
+    const results = await data.json();
+
+    updateDisplay(results.tags);
+    currentPage = results.page;
+    totalPages = results.totalPages;
+
+    document.getElementById("page-info").textContent = currentPage + " / " + Math.max(totalPages, 1) + " (" + results.totalCount + ")";
+    document.getElementById("page-back").disabled = (currentPage <= 1);
+    document.getElementById("page-next").disabled = (currentPage >= totalPages);
+}
+
+function showNearby() {
+    currentParams = new URLSearchParams({
+        latitude: document.getElementById("latitude").value,
+        longitude: document.getElementById("longitude").value
+    });
+
+    loadPage(1);
+}
+
 // Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
     updateLocation();
@@ -87,24 +119,13 @@ document.addEventListener("DOMContentLoaded", () => {
             hashtag: document.getElementById("hashtag").value
         };
 
-        const response = await fetch("/api/geotags", {
+        await fetch("/api/geotags", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(tag)
         });
 
-        const created = await response.json();
-
-
-        const params = new URLSearchParams({
-            latitude: document.getElementById("latitude").value,
-            longitude: document.getElementById("longitude").value
-        });
-
-        var nearby = await fetch(`/api/geotags?${params}`);
-        nearby = await nearby.json()
-
-        updateDisplay(nearby);
+        showNearby();
     })
 
 
@@ -112,16 +133,19 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("discoveryFilterForm").addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        const params = new URLSearchParams({
+        currentParams = new URLSearchParams({
             searchterm: document.getElementById("search").value,
             latitude: document.getElementById("latitude-hidden").value,
             longitude: document.getElementById("longitude-hidden").value
         });
-
-        const response = await fetch(`/api/geotags?${params}`);
-
-        const searched = await response.json();
-
-        updateDisplay(searched);
+        loadPage(1);
     })
+
+    document.getElementById("page-back").addEventListener("click", () => {
+        loadPage(currentPage - 1);
+    });
+
+    document.getElementById("page-next").addEventListener("click", () => {
+        loadPage(currentPage + 1);
+    });
 });

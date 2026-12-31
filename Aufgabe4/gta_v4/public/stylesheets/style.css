@@ -50,6 +50,11 @@ h2{
   padding: 1rem 0;
 }
 
+.mirrored{
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
 
 /* Grid styles (no changes required) */
 
@@ -191,6 +196,18 @@ input:user-invalid{
   border-color: var(--border-color);
   padding: 1rem;
   margin-bottom: 1rem;
+}
+
+.discovery__taglist{
+  display: inline-grid;
+}
+
+.pagination{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  align-self: end;
 }
 
 .discovery__map img{

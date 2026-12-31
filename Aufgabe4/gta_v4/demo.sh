@@ -47,7 +47,7 @@ curl -i "http://localhost:3000/api/geotags?latitude=49.01&longitude=8.40&searcht
 echo "
 
 - Suchwort 'Provisorische'"
-curl -i "http://localhost:3000/api/geotags?searchterm=castle"
+curl -i "http://localhost:3000/api/geotags?searchterm=Provisorische"
 
 
 echo "

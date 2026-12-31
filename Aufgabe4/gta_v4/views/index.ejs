@@ -91,6 +91,11 @@
                             <li><%= gtag.name %> ( <%= gtag.latitude %>,<%= gtag.longitude %>) <%= gtag.hashtag %> </li>
                         <% }); %>
                     </ul>
+                    <div class="pagination row">
+                        <button type="button" id="page-back" class="mirrored">&#10148</button>
+                        <span id="page-info">1/1 (0)</span>
+                        <button type="button" id="page-next">&#10148</button>
+                    </div>
                 </div>
 
                 <div id="map" class="discovery__map col-8" data-tags="<%=JSON.stringify(taglist)%>">

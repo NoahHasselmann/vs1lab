@@ -32,9 +32,11 @@ const GeoTag = require('../models/geotag');
 const GeoTagStore = require('../models/geotag-store');
 
 const GeoTagExamples = require('../models/geotag-examples');
+const { isValidElement } = require('react');
 
 const store = new GeoTagStore();
 const RADIUS = 50;
+const PAGE_SIZE = 5;
 
 GeoTagExamples.tagList.forEach(entry => {
     const gt = new GeoTag(entry[0], entry[1], entry[2], entry[3]);
@@ -138,6 +140,11 @@ router.get('/api/geotags', (req, res) => {
   };
 
   const search = req.query.searchterm;
+  var page = parseInt(req.query.page);
+
+  if(Number.isNaN(page) || page < 1) {
+    page = 1;
+  }
 
   let results;
   if (!Number.isNaN(location.latitude) && !Number.isNaN(location.longitude)) {
@@ -153,8 +160,18 @@ router.get('/api/geotags', (req, res) => {
       results = store.getAllGeoTags();
     }
   }
+
+  const totalCount = results.length;
+  const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+
+  const resultPage = results.slice((PAGE_SIZE * page) - PAGE_SIZE, (PAGE_SIZE * page));
   
-  res.json(results);
+  res.json({
+      tags: resultPage,
+      page: page,
+      totalPages: totalPages,
+      totalCount: totalCount
+  });
 });
 
 
